@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="SozX8R0tf2-XqE614vmSOTYEzGBMmInhh-QjgAXbskw" />
+  <meta name="description" content="Free student dashboard for weekly schedules, exam countdowns, and daily to-do lists. Saves automatically in your browser." />
+  <meta name="author" content="RODDICK BALAI ANAK KASI" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Easy Study",
+  "url": "https://easystudystudent.netlify.app/",
+  "author": {
+    "@type": "Person",
+    "name": "RODDICK BALAI ANAK KASI"
+  }
+}
+</script>
+  <title>Easy Study</title>
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (UI/Body), JetBrains Mono (Numbers/Dates) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            steel: {
+              50: '#f5f7fa',
+              100: '#eaeef4',
+              200: '#d5dde7',
+              300: '#b3c0d1',
+              400: '#899db6',
+              500: '#647b99',
+              600: '#4b607d',
+              700: '#3a4b63',
+              800: '#273345',
+              900: '#18202c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =====================================================================
+       SILVER & PLATINUM GLASSMORPHISM THEME
+       ===================================================================== */
+    :root {
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.52) 55%, rgba(226, 232, 240, 0.64) 100%);
+      --glass-border-top: rgba(255, 255, 255, 0.98);
+      --glass-border-side: rgba(203, 213, 225, 0.72);
+      --glass-shadow: 0 24px 56px -14px rgba(30, 41, 59, 0.16), 0 10px 24px -8px rgba(71, 85, 105, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 1.5px 0 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+      --glass-shine: linear-gradient(125deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.18) 28%, transparent 46%, rgba(255, 255, 255, 0.16) 76%, rgba(255, 255, 255, 0.38) 100%);
+      --glass-sweep: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.64) 50%, transparent 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 55% at 88% 18%, rgba(186, 206, 230, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 60% at 75% 85%, rgba(203, 213, 225, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 18% 82%, rgba(191, 211, 232, 0.36) 0%, transparent 60%),
+        linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 32%, #cbd5e1 62%, #e8eef5 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Subtle brushed platinum texture overlay */
+    .platinum-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+      background-image: repeating-linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0.35) 0px,
+        rgba(255, 255, 255, 0.35) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+    }
+
+    /* Floating Parallax Chrome Orbs & Soft Blobs */
+    .orb-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .soft-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(68px);
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .blob-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -10%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(191, 219, 254, 0.38) 55%, transparent 75%);
+    }
+
+    .blob-2 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 520px;
+      max-height: 520px;
+      top: 28%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.42) 0%, rgba(186, 206, 230, 0.34) 55%, transparent 75%);
+    }
+
+    .blob-3 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 480px;
+      max-height: 480px;
+      bottom: -8%;
+      left: 18%;
+      background: radial-gradient(circle, rgba(226, 232, 240, 0.78) 0%, rgba(148, 163, 184, 0.28) 55%, transparent 75%);
+    }
+
+    /* Chrome-like glass spheres */
+    .study-element {
+      position: absolute;
+      will-change: transform;
+      color: rgba(30, 41, 59, 0.14);
+      filter: drop-shadow(0 18px 28px rgba(30, 41, 59, 0.12));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+    }
+
+    .study-book { width: 170px; height: 170px; top: 9%; right: 6%; }
+    .study-cap { width: 140px; height: 140px; top: 52%; left: 3%; }
+    .study-pencil { width: 115px; height: 115px; bottom: 10%; right: 11%; }
+    .study-clock { width: 120px; height: 120px; top: 24%; left: 10%; }
+    .study-note { width: 110px; height: 110px; bottom: 16%; left: 14%; }
+    .study-atom { width: 125px; height: 125px; top: 68%; right: 4%; }
+
+    @media (max-width: 768px) {
+      .study-book { width: 110px; height: 110px; right: -14px; }
+      .study-cap { width: 92px; height: 92px; left: -16px; }
+      .study-pencil { width: 82px; height: 82px; right: 2%; }
+      .study-clock { width: 78px; height: 78px; left: 2%; }
+      .study-note { width: 72px; height: 72px; left: 6%; }
+      .study-atom { width: 84px; height: 84px; right: -10px; }
+    }
+
+    /* Draggable floating AI button cursor & smooth feel */
+    #floatingChatToggle {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #floatingChatToggle:active {
+      cursor: grabbing;
+    }
+
+    #floatingChatHeader {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #floatingChatHeader:active {
+      cursor: grabbing;
+    }
+
+    .orb-1 {
+      width: 210px;
+      height: 210px;
+      top: 11%;
+      right: 7%;
+    }
+
+    .orb-2 {
+      width: 145px;
+      height: 145px;
+      top: 54%;
+      left: 3%;
+    }
+
+    .orb-3 {
+      width: 115px;
+      height: 115px;
+      bottom: 8%;
+      right: 12%;
+    }
+
+    @media (max-width: 768px) {
+      .orb-1 { width: 130px; height: 130px; right: -20px; }
+      .orb-2 { width: 95px; height: 95px; left: -24px; }
+      .orb-3 { width: 78px; height: 78px; right: 4%; }
+    }
+
+    /* Glossy Frosted Glass Card */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(34px) saturate(185%);
+      -webkit-backdrop-filter: blur(34px) saturate(185%);
+      border-top: 1.5px solid var(--glass-border-top);
+      border-left: 1.5px solid var(--glass-border-top);
+      border-right: 1px solid var(--glass-border-side);
+      border-bottom: 1px solid var(--glass-border-side);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      will-change: transform;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.35s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    }
+
+    /* Diagonal static shine across each card */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--glass-shine);
+      z-index: 0;
+    }
+
+    /* Hover light sweep */
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -130%;
+      width: 55%;
+      height: 200%;
+      pointer-events: none;
+      background: var(--glass-sweep);
+      transform: rotate(22deg);
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .glass-card:hover::after {
+      left: 150%;
+    }
+
+    .glass-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glossy Buttons */
+    .glass-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 232, 240, 0.72) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.98);
+      border-left: 1px solid rgba(255, 255, 255, 0.9);
+      border-right: 1px solid rgba(148, 163, 184, 0.45);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 6px 16px -4px rgba(30, 41, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-btn:hover {
+      box-shadow: 0 10px 22px -6px rgba(30, 41, 59, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 65%, #0f172a 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: 1px solid rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .glass-btn-danger {
+      background: linear-gradient(180deg, rgba(254, 242, 242, 0.92) 0%, rgba(254, 226, 226, 0.78) 100%);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #b91c1c;
+    }
+
+    .btn-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle 70px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.42), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .parallax-btn:hover .btn-glare {
+      opacity: 1;
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.62);
+      border-top: 1px solid rgba(148, 163, 184, 0.42);
+      border-left: 1px solid rgba(148, 163, 184, 0.38);
+      border-right: 1px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      outline: none;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: #64748b;
+      box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.2);
+    }
+
+    .progress-track {
+      background: rgba(148, 163, 184, 0.28);
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #475569 0%, #1e293b 100%);
+    }
+
+    .app-locked {
+      filter: blur(16px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ez-glint {
+      transform: translateX(-10px) skewX(-24deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ez-logo-wrap:hover .ez-glint {
+      transform: translateX(95px) skewX(-24deg);
+    }
+
+    .nav-depth {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Allow the profile dropdown to pop outside the navbar without clipping */
+    #topNav {
+      overflow: visible;
+    }
+
+    #topNav::before {
+      border-radius: inherit;
+    }
+
+    #topNav::after {
+      display: none;
+    }
+
+    /* Interactive spotlight highlight during post-login guided tour */
+    .tour-highlight {
+      position: relative;
+      z-index: 55 !important;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.78), 0 0 32px rgba(59, 130, 246, 0.45) !important;
+      border-radius: 1rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    /* Anchored floating guide card that moves beside each target button */
+    #onboardingModal {
+      background: rgba(15, 23, 42, 0.22);
+    }
+
+    #onboardingCard {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(92vw, 340px);
+      overflow: visible;
+      transform-style: flat;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      transition:
+        top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Clip diagonal shine to rounded corners and prevent bleed/glitch during tour */
+    #onboardingCard::before {
+      border-radius: inherit;
+      opacity: 0.7;
+    }
+
+    #onboardingCard::after {
+      display: none;
+    }
+
+    #onboardingArrow {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.98);
+      transform: rotate(45deg);
+      pointer-events: none;
+      z-index: 0;
+      transition: left 0.25s ease, top 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-slate-300 selection:text-slate-900">
+  <div class="platinum-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       SIGN-IN / STUDENT DETAILS GATE MODAL
+       ===================================================================== -->
+  <div id="signInModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/20 backdrop-blur-md transition-opacity duration-300">
+    <div class="glass-card rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl">
+      <!-- Header with Origami EZ Logo -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="ez-logo-wrap relative mb-3 cursor-default" aria-label="EZ Logo">
+          <svg width="64" height="44" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-sm">
+            <defs>
+              <linearGradient id="ezSilverModal" x1="4" y1="4" x2="64" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0f172a" />
+                <stop offset="48%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="ezFoldModal" x1="12" y1="6" x2="54" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="55%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+              <linearGradient id="ezBookmarkModal" x1="34" y1="4" x2="34" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#647b99" />
+                <stop offset="100%" stop-color="#3b5270" />
+              </linearGradient>
+              <clipPath id="ezClipModal">
+                <rect x="0" y="0" width="68" height="46" rx="8" />
+              </clipPath>
+            </defs>
+            <!-- Folded Open Book Left Page ("E") -->
+            <path d="M5 10.5C5 8.8 6.4 7.5 8.1 7.8L32 12V38.5L7.6 34.1C6.1 33.8 5 32.5 5 31V10.5Z" fill="url(#ezFoldModal)" stroke="url(#ezSilverModal)" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Folded Open Book Right Page ("Z") -->
+            <path d="M63 10.5C63 8.8 61.6 7.5 59.9 7.8L36 12V38.5L60.4 34.1C61.9 33.8 63 32.5 63 31V10.5Z" fill="url(#ezFoldModal)" stroke="url(#ezSilverModal)" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Center Steel-Blue Bookmark Spine -->
+            <path d="M31.5 9.5H36.5V41L34 38.4L31.5 41V9.5Z" fill="url(#ezBookmarkModal)" />
+            <!-- Stylized Origami "E" strokes on left page -->
+            <path d="M12.5 16.2L26 18.6M12.5 22.8L23.5 24.7M12.5 29.4L26 31.8M12.5 16.2V29.4" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Stylized Origami "Z" strokes on right page -->
+            <path d="M42.5 18.4L55 16.2L42.5 31.4L55 29.2" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Glint sweep -->
+            <g clip-path="url(#ezClipModal)">
+              <rect class="ez-glint" x="-20" y="-10" width="18" height="70" fill="rgba(255,255,255,0.55)" transform="skewX(-24)" />
+            </g>
+          </svg>
+        </div>
+        <h1 class="font-display text-2xl font-bold tracking-tight text-slate-900">Easy Study</h1>
+        <p id="signInSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1">
+          Enter your student details to unlock your personal dashboard.
+        </p>
+      </div>
+
+      <form id="signInForm" class="space-y-3.5">
+        <div>
+          <label for="studentName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+          <input id="studentName" type="text" placeholder="e.g. Aina Sofea" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" required />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="studentMatric" class="block text-xs font-semibold text-slate-700 mb-1">Matric No.</label>
+            <input id="studentMatric" type="text" placeholder="e.g. BI23110001" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase" required />
+          </div>
+          <div>
+            <label for="studentYear" class="block text-xs font-semibold text-slate-700 mb-1">Year of Study</label>
+            <select id="studentYear" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" required>
+              <option value="" disabled selected>Select year</option>
+              <option value="Year 1">Year 1</option>
+              <option value="Year 2">Year 2</option>
+              <option value="Year 3">Year 3</option>
+              <option value="Year 4">Year 4</option>
+              <option value="Postgraduate">Postgraduate</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="studentProgramme" class="block text-xs font-semibold text-slate-700 mb-1">Programme / Major</label>
+          <input id="studentProgramme" type="text" placeholder="e.g. Software Engineering" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" required />
+        </div>
+        <div>
+          <label for="studentEmail" class="block text-xs font-semibold text-slate-700 mb-1">University Email</label>
+          <input id="studentEmail" type="email" placeholder="e.g. name@university.edu.my" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" required />
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none pt-1">
+          <input id="rememberMe" type="checkbox" checked class="w-4 h-4 rounded accent-slate-800 cursor-pointer" />
+          <span>Remember me on this device</span>
+        </label>
+
+        <p id="signInError" class="hidden text-xs font-medium text-red-600 bg-red-50/80 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button id="signInCancelBtn" type="button" class="hidden parallax-btn glass-btn px-4 py-2.5 rounded-xl text-sm font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="parallax-btn glass-btn glass-btn-primary flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold">
+            Continue to Easy Study
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Parallax Background Layer (Study Elements) -->
+  <div class="orb-layer" aria-hidden="true">
+    <div class="soft-blob blob-1" data-scroll-speed="0.09" data-mouse-speed="28"></div>
+    <div class="soft-blob blob-2" data-scroll-speed="-0.08" data-mouse-speed="-22"></div>
+    <div class="soft-blob blob-3" data-scroll-speed="0.07" data-mouse-speed="20"></div>
+
+    <!-- Open Book -->
+    <div class="study-element study-book" data-scroll-speed="0.20" data-mouse-speed="-40">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 14c7-2 16-2 24 4 8-6 17-6 24-4v36c-7-2-16-2-24 4-8-6-17-6-24-4V14z"/>
+        <path d="M32 18v36"/>
+        <path d="M14 23c4-.8 8-.8 12 .8M14 31c4-.8 8-.8 12 .8M14 39c4-.8 8-.8 12 .8"/>
+        <path d="M50 23c-4-.8-8-.8-12 .8M50 31c-4-.8-8-.8-12 .8M50 39c-4-.8-8-.8-12 .8"/>
+      </svg>
+    </div>
+
+    <!-- Graduation Cap -->
+    <div class="study-element study-cap" data-scroll-speed="-0.16" data-mouse-speed="34">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 26l26-12 26 12-26 12L6 26z"/>
+        <path d="M16 31v12c0 4 7.2 7 16 7s16-3 16-7V31"/>
+        <path d="M58 26v14"/>
+        <circle cx="58" cy="43" r="2.5" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Pencil & Ruler -->
+    <div class="study-element study-pencil" data-scroll-speed="0.24" data-mouse-speed="-30">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 50l4-14L44 10l10 10-26 26-14 4z"/>
+        <path d="M39 15l10 10"/>
+        <path d="M18 36l10 10"/>
+      </svg>
+    </div>
+
+    <!-- Study Clock -->
+    <div class="study-element study-clock" data-scroll-speed="-0.12" data-mouse-speed="24">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="34" r="20"/>
+        <path d="M32 22v12l8 5"/>
+        <path d="M24 8h16M32 8v6"/>
+      </svg>
+    </div>
+
+    <!-- Notebook / Checklist -->
+    <div class="study-element study-note" data-scroll-speed="0.14" data-mouse-speed="20">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="10" width="36" height="44" rx="6"/>
+        <path d="M22 22h20M22 32h20M22 42h12"/>
+        <path d="M14 18h-4M14 28h-4M14 38h-4"/>
+      </svg>
+    </div>
+
+    <!-- Science Atom -->
+    <div class="study-element study-atom" data-scroll-speed="-0.20" data-mouse-speed="-26">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="4" fill="currentColor"/>
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(0 32 32)"/>
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/>
+        <ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(120 32 32)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ONE-TIME INTERACTIVE ONBOARDING WALKTHROUGH MODAL (POST-LOGIN)
+       ===================================================================== -->
+  <div id="onboardingModal" class="hidden fixed inset-0 z-[60] pointer-events-none transition-opacity duration-300">
+    <div id="onboardingCard" class="glass-card rounded-3xl p-5 shadow-2xl pointer-events-auto border border-white/80" style="overflow: visible;">
+      <div id="onboardingArrow" aria-hidden="true"></div>
+      <div class="relative z-10">
+        <div class="flex items-center justify-between mb-3">
+          <span id="onboardingStepBadge" class="px-2.5 py-0.5 rounded-full bg-white/60 border border-white/80 text-[10px] font-semibold uppercase tracking-wider text-slate-700">
+            Step 1 of 6
+          </span>
+          <button id="onboardingSkipBtn" type="button" class="parallax-btn glass-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900">
+            Skip
+          </button>
+        </div>
+
+        <div class="flex items-start gap-3 mb-2">
+          <div id="onboardingIcon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-800 to-slate-600 text-white flex items-center justify-center text-base shadow-md shrink-0">
+            📅
+          </div>
+          <div class="min-w-0">
+            <h2 id="onboardingTitle" class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-snug">
+              Edit Your Weekly Schedule
+            </h2>
+            <p id="onboardingDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Click the Edit button here to add, update, or remove your weekly classes.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step Dots -->
+        <div id="onboardingDots" class="flex items-center gap-1.5 my-3.5"></div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-2">
+          <button id="onboardingBackBtn" type="button" class="hidden parallax-btn glass-btn py-2 px-3.5 rounded-xl text-xs font-medium">
+            Back
+          </button>
+          <button id="onboardingNextBtn" type="button" class="parallax-btn glass-btn glass-btn-primary flex-1 py-2 px-4 rounded-xl text-xs font-semibold">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN APPLICATION (BLURRED UNTIL SIGNED IN)
+       ===================================================================== -->
+  <div id="appContent" class="relative z-10 min-h-screen flex flex-col transition-all duration-500 app-locked">
+
+    <!-- STICKY PARALLAX TOP NAVBAR -->
+    <div id="topNavWrapper" class="sticky top-0 z-30 px-3 sm:px-6 pt-3 sm:pt-4">
+      <nav id="topNav" class="glass-card rounded-2xl max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <!-- Brand with Origami Open-Book EZ Logo -->
+        <a href="#top" class="nav-depth ez-logo-wrap flex items-center gap-2.5 group shrink-0">
+          <svg width="46" height="32" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-300 group-hover:-translate-y-0.5">
+            <defs>
+              <linearGradient id="ezSilverNav" x1="4" y1="4" x2="64" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0f172a" />
+                <stop offset="50%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="ezFoldNav" x1="12" y1="6" x2="54" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="#d5dde7" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+              <linearGradient id="ezBookmarkNav" x1="34" y1="4" x2="34" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#647b99" />
+                <stop offset="100%" stop-color="#3b5270" />
+              </linearGradient>
+              <clipPath id="ezClipNav">
+                <rect x="0" y="0" width="68" height="46" rx="8" />
+              </clipPath>
+            </defs>
+            <path d="M5 10.5C5 8.8 6.4 7.5 8.1 7.8L32 12V38.5L7.6 34.1C6.1 33.8 5 32.5 5 31V10.5Z" fill="url(#ezFoldNav)" stroke="url(#ezSilverNav)" stroke-width="2" stroke-linejoin="round" />
+            <path d="M63 10.5C63 8.8 61.6 7.5 59.9 7.8L36 12V38.5L60.4 34.1C61.9 33.8 63 32.5 63 31V10.5Z" fill="url(#ezFoldNav)" stroke="url(#ezSilverNav)" stroke-width="2" stroke-linejoin="round" />
+            <path d="M31.5 9.5H36.5V41L34 38.4L31.5 41V9.5Z" fill="url(#ezBookmarkNav)" />
+            <path d="M12.5 16.2L26 18.6M12.5 22.8L23.5 24.7M12.5 29.4L26 31.8M12.5 16.2V29.4" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M42.5 18.4L55 16.2L42.5 31.4L55 29.2" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <g clip-path="url(#ezClipNav)">
+              <rect class="ez-glint" x="-20" y="-10" width="18" height="70" fill="rgba(255,255,255,0.65)" transform="skewX(-24)" />
+            </g>
+          </svg>
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900">Easy Study</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="nav-depth hidden md:flex items-center gap-1 text-sm font-medium text-slate-700">
+          <a href="#courses" class="px-3 py-1.5 rounded-lg hover:bg-white/50 hover:text-slate-900 transition">Courses</a>
+          <a href="#schedule" class="px-3 py-1.5 rounded-lg hover:bg-white/50 hover:text-slate-900 transition">Schedule</a>
+          <a href="#study" class="px-3 py-1.5 rounded-lg hover:bg-white/50 hover:text-slate-900 transition">Study</a>
+          <a href="#todos" class="px-3 py-1.5 rounded-lg hover:bg-white/50 hover:text-slate-900 transition">To-Do</a>
+        </div>
+        <!-- Profile -->
+        <div class="nav-depth flex items-center gap-2 shrink-0">
+          <div class="relative">
+            <button id="profileMenuBtn" type="button" class="parallax-btn glass-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-steel-500"></span>
+              <span id="navFirstName">Student</span>
+              <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+            </button>
+            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-48 glass-card rounded-2xl p-1.5 shadow-xl z-40">
+              <button id="editProfileBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/60 hover:text-slate-900 transition">
+                Edit details
+              </button>
+              <button id="clearRememberedBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/60 hover:text-slate-900 transition">
+                Forget saved login
+              </button>
+              <button id="signOutBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-red-700 hover:bg-red-50/70 transition">
+                Sign out
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+
+      <!-- HERO + STUDENT ID CARD -->
+      <section id="heroCard" class="glass-card rounded-3xl p-6 sm:p-8 will-change-transform">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Welcome Text -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/55 border border-white/80 text-xs font-semibold text-slate-700 shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-steel-600"></span>
+              Student Workspace
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+              Welcome back, <span id="heroFirstName" class="text-steel-700">Student</span>.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+              Organize your courses, weekly timetable, study countdowns, and daily tasks in one crisp, focused dashboard. Everything you add saves automatically in your browser.
+            </p>
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="rounded-2xl bg-white/45 border border-white/75 p-3">
+                <div class="text-xs font-medium text-slate-500">Courses</div>
+                <div id="statCourses" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
+              </div>
+              <div class="rounded-2xl bg-white/45 border border-white/75 p-3">
+                <div class="text-xs font-medium text-slate-500">Classes</div>
+                <div id="statClasses" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
+              </div>
+              <div class="rounded-2xl bg-white/45 border border-white/75 p-3">
+                <div class="text-xs font-medium text-slate-500">Study Days</div>
+                <div id="statStudy" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
+              </div>
+              <div class="rounded-2xl bg-white/45 border border-white/75 p-3">
+                <div class="text-xs font-medium text-slate-500">Tasks Left</div>
+                <div id="statTodos" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleek Student ID Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-800/95 via-slate-700/90 to-slate-900/95 text-slate-100 border border-white/30 shadow-xl relative overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+              <div class="flex items-start justify-between mb-4 relative">
+                <div>
+                  <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300">Student ID Card</div>
+                  <div id="idCardName" class="text-lg font-bold text-white mt-0.5">—</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="idCardEditBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-[11px] font-semibold text-white transition cursor-pointer" title="Edit account details">
+                    Edit
+                  </button>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/25 text-[11px] font-semibold text-slate-100">
+                    <span id="idCardYear">—</span>
+                  </span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs relative">
+                <div>
+                  <div class="text-slate-400 uppercase tracking-wider text-[10px]">Matric No.</div>
+                  <div id="idCardMatric" class="font-mono font-semibold text-slate-100 mt-0.5 tracking-wide">—</div>
+                </div>
+                <div>
+                  <div class="text-slate-400 uppercase tracking-wider text-[10px]">Email</div>
+                  <div id="idCardEmail" class="font-medium text-slate-200 mt-0.5 truncate">—</div>
+                </div>
+                <div class="col-span-2 pt-1 border-t border-white/15">
+                  <div class="text-slate-400 uppercase tracking-wider text-[10px]">Programme</div>
+                  <div id="idCardProgramme" class="font-medium text-slate-100 mt-0.5">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           WEEKLY SCHEDULE
+           =================================================================== -->
+      <section id="schedule" class="glass-card rounded-3xl p-6 sm:p-8 scroll-mt-24">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Weekly Schedule</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Organize your weekly classes and times.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="scheduleAddBtn" type="button" class="hidden parallax-btn glass-btn px-3.5 py-2 rounded-xl text-xs font-semibold">
+              + Add class
+            </button>
+            <button id="scheduleResetBtn" type="button" class="hidden parallax-btn glass-btn glass-btn-danger px-3.5 py-2 rounded-xl text-xs font-semibold">
+              Reset
+            </button>
+            <button id="scheduleEditBtn" type="button" class="parallax-btn glass-btn glass-btn-primary px-4 py-2 rounded-xl text-xs font-semibold">
+              Edit
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Timetable / Row Editor -->
+        <div id="scheduleView" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ===================================================================
+           STUDY WEEKS & DAYS + TO-DO LIST
+           =================================================================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Study Weeks & Days -->
+        <section id="study" class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 scroll-mt-24">
+          <div class="mb-5">
+            <h3 class="text-xl font-bold text-slate-900">Study Weeks &amp; Days</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Add exam weeks, project deadlines, or single study days with live countdowns.</p>
+          </div>
+
+          <form id="studyForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+            <input id="studyName" type="text" placeholder="Event name (e.g. Finals Week)" class="glass-input sm:col-span-5 rounded-xl px-3.5 py-2.5 text-sm" required />
+            <input id="studyStart" type="date" aria-label="Start date" class="glass-input sm:col-span-3 rounded-xl px-3 py-2.5 text-xs" required />
+            <input id="studyEnd" type="date" aria-label="End date (optional)" class="glass-input sm:col-span-3 rounded-xl px-3 py-2.5 text-xs" />
+            <button type="submit" class="parallax-btn glass-btn glass-btn-primary sm:col-span-1 py-2.5 px-3 rounded-xl text-sm font-bold flex items-center justify-center" title="Add study day">
+              +
+            </button>
+          </form>
+
+          <div id="studyList" class="space-y-3"></div>
+        </section>
+
+        <!-- To-Do List -->
+        <section id="todos" class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 scroll-mt-24 flex flex-col">
+          <div class="mb-5">
+            <h3 class="text-xl font-bold text-slate-900">To-Do List</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Quickly capture and check off daily assignments.</p>
+          </div>
+
+          <form id="todoForm" class="flex gap-2 mb-5">
+            <input id="todoInput" type="text" placeholder="Add a task..." class="glass-input flex-1 rounded-xl px-3.5 py-2.5 text-sm" required />
+            <button type="submit" class="parallax-btn glass-btn glass-btn-primary px-4 py-2.5 rounded-xl text-sm font-bold">+</button>
+          </form>
+
+          <div id="todoList" class="space-y-2.5 flex-1"></div>
+        </section>
+      </div>
+
+      <!-- INSTANT AI ASSISTANT LAUNCHER BAR -->
+      <section class="glass-card rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-600 border border-white/25 flex items-center justify-center shadow-md shrink-0">
+            <svg width="32" height="22" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 10.5C5 8.8 6.4 7.5 8.1 7.8L32 12V38.5L7.6 34.1C6.1 33.8 5 32.5 5 31V10.5Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+              <path d="M63 10.5C63 8.8 61.6 7.5 59.9 7.8L36 12V38.5L60.4 34.1C61.9 33.8 63 32.5 63 31V10.5Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+              <path d="M31.5 9.5H36.5V41L34 38.4L31.5 41V9.5Z" fill="#647b99" />
+              <path d="M12.5 16.2L26 18.6M12.5 22.8L23.5 24.7M12.5 29.4L26 31.8M12.5 16.2V29.4" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M42.5 18.4L55 16.2L42.5 31.4L55 29.2" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Easy Study AI Assistant</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Get instant help with your schedule, exams, or tough topics.</p>
+          </div>
+        </div>
+        <button id="openAiInstantBtn" type="button" class="parallax-btn glass-btn glass-btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+          <span>Ask Easy Study AI</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-xs text-slate-500">
+      &copy; <span id="footerYear"></span> Easy Study · Built by <strong>RODDICK BALAI ANAK KASI</strong>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       DRAGGABLE FLOATING AI CHAT BUTTON & POPOVER
+       ===================================================================== -->
+  <div id="floatingChatRoot" class="hidden fixed bottom-5 right-5 z-40">
+    <button id="floatingChatToggle" type="button" class="parallax-btn glass-btn glass-btn-primary w-14 h-14 rounded-2xl shadow-2xl flex flex-col items-center justify-center gap-0.5" title="Drag to move · Click to open Easy Study AI" aria-label="Easy Study AI Assistant">
+      <svg width="28" height="20" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 10.5C5 8.8 6.4 7.5 8.1 7.8L32 12V38.5L7.6 34.1C6.1 33.8 5 32.5 5 31V10.5Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+        <path d="M63 10.5C63 8.8 61.6 7.5 59.9 7.8L36 12V38.5L60.4 34.1C61.9 33.8 63 32.5 63 31V10.5Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+        <path d="M31.5 9.5H36.5V41L34 38.4L31.5 41V9.5Z" fill="#647b99" />
+        <path d="M12.5 16.2L26 18.6M12.5 22.8L23.5 24.7M12.5 29.4L26 31.8M12.5 16.2V29.4" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M42.5 18.4L55 16.2L42.5 31.4L55 29.2" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="text-[9px] font-bold tracking-wider uppercase opacity-90">AI</span>
+    </button>
+  </div>
+
+  <!-- Centered & Draggable AI Chat Window -->
+  <div id="floatingChatBox" class="hidden fixed z-50 glass-card rounded-3xl w-[min(92vw,380px)] h-[460px] flex flex-col shadow-2xl overflow-hidden">
+    <div id="floatingChatHeader" class="px-4 py-3 border-b border-white/50 flex items-center justify-between" title="Drag to move window">
+      <div class="flex items-center gap-2 pointer-events-none">
+        <svg width="24" height="17" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 10.5C5 8.8 6.4 7.5 8.1 7.8L32 12V38.5L7.6 34.1C6.1 33.8 5 32.5 5 31V10.5Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+          <path d="M63 10.5C63 8.8 61.6 7.5 59.9 7.8L36 12V38.5L60.4 34.1C61.9 33.8 63 32.5 63 31V10.5Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+          <path d="M31.5 9.5H36.5V41L34 38.4L31.5 41V9.5Z" fill="#647b99" />
+          <path d="M12.5 16.2L26 18.6M12.5 22.8L23.5 24.7M12.5 29.4L26 31.8M12.5 16.2V29.4" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M42.5 18.4L55 16.2L42.5 31.4L55 29.2" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="font-display font-bold text-sm text-slate-900">Easy Study AI</span>
+      </div>
+      <button id="closeFloatingChatBtn" type="button" class="parallax-btn glass-btn w-7 h-7 rounded-lg text-xs font-bold">✕</button>
+    </div>
+    <div id="floatingAiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
+    <form id="floatingAiForm" class="p-3 border-t border-white/50 flex gap-2">
+      <input id="floatingAiInput" type="text" placeholder="Ask anything about studying..." class="glass-input flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm" required />
+      <button id="floatingAiSendBtn" type="submit" class="parallax-btn glass-btn glass-btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      profile: 'ez_student_profile_v1',
+      rememberedLogin: 'ez_remembered_login_v1',
+      sessionActive: 'ez_session_active_v1',
+      courses: 'ez_courses_v1',
+      schedule: 'ez_schedule_v1',
+      study: 'ez_study_v1',
+      todos: 'ez_todos_v1',
+      onboardingDone: 'ez_onboarding_done_v1'
+    };
+
+    const DAY_ORDER = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const DEFAULT_COURSES = [];
+    const DEFAULT_SCHEDULE = [];
+    const DEFAULT_STUDY = [];
+    const DEFAULT_TODOS = [];
+    const GEMINI_API_URL = '/.netlify/functions/chat';
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    // =====================================================================
+    // DRAGGABLE FLOATING AI BUTTON (MOUSE + TOUCH + PERSISTED POSITION)
+    // =====================================================================
+    function initDraggableAiButton() {
+      const POS_KEY = 'ez_ai_btn_pos_v1';
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startLeft = 0;
+      let startTop = 0;
+      let moved = false;
+
+      function applySavedPosition() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(POS_KEY));
+          if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+            const rect = floatingChatRoot.getBoundingClientRect();
+            const maxLeft = Math.max(8, window.innerWidth - (rect.width || 60) - 8);
+            const maxTop = Math.max(8, window.innerHeight - (rect.height || 60) - 8);
+            floatingChatRoot.style.right = 'auto';
+            floatingChatRoot.style.bottom = 'auto';
+            floatingChatRoot.style.left = `${Math.max(8, Math.min(maxLeft, saved.left))}px`;
+            floatingChatRoot.style.top = `${Math.max(8, Math.min(maxTop, saved.top))}px`;
+          }
+        } catch (e) {}
+      }
+
+      function onPointerDown(clientX, clientY) {
+        const rect = floatingChatRoot.getBoundingClientRect();
+        isDragging = true;
+        moved = false;
+        startX = clientX;
+        startY = clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+        floatingChatRoot.style.right = 'auto';
+        floatingChatRoot.style.bottom = 'auto';
+        floatingChatRoot.style.left = `${startLeft}px`;
+        floatingChatRoot.style.top = `${startTop}px`;
+      }
+
+      function onPointerMove(clientX, clientY) {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+
+        const rect = floatingChatRoot.getBoundingClientRect();
+        const maxLeft = Math.max(8, window.innerWidth - (rect.width || 60) - 8);
+        const maxTop = Math.max(8, window.innerHeight - (rect.height || 60) - 8);
+        floatingChatRoot.style.left = `${Math.max(8, Math.min(maxLeft, startLeft + dx))}px`;
+        floatingChatRoot.style.top = `${Math.max(8, Math.min(maxTop, startTop + dy))}px`;
+      }
+
+      function onPointerUp() {
+        if (!isDragging) return;
+        isDragging = false;
+        if (moved) {
+          floatingChatToggle.dataset.wasDragged = 'true';
+          try {
+            const rect = floatingChatRoot.getBoundingClientRect();
+            localStorage.setItem(POS_KEY, JSON.stringify({ left: rect.left, top: rect.top }));
+          } catch (e) {}
+        }
+      }
+
+      floatingChatToggle.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        onPointerDown(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onPointerUp);
+
+      floatingChatToggle.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (t) onPointerDown(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const t = e.touches[0];
+        if (t) onPointerMove(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', onPointerUp);
+
+      window.addEventListener('resize', applySavedPosition);
+      applySavedPosition();
+    }
+
+    // Center AI chat box in the middle of the viewport
+    function centerAiChatBox() {
+      const box = document.getElementById('floatingChatBox');
+      if (!box) return;
+      const w = box.offsetWidth || Math.min(window.innerWidth * 0.92, 380);
+      const h = box.offsetHeight || 460;
+      const left = Math.max(8, (window.innerWidth - w) / 2);
+      const top = Math.max(8, (window.innerHeight - h) / 2);
+      box.style.right = 'auto';
+      box.style.bottom = 'auto';
+      box.style.left = `${Math.round(left)}px`;
+      box.style.top = `${Math.round(top)}px`;
+    }
+
+    // Make the popped-out AI chat box draggable by its header
+    function initDraggableAiChatBox() {
+      const box = document.getElementById('floatingChatBox');
+      const header = document.getElementById('floatingChatHeader');
+      if (!box || !header) return;
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startLeft = 0;
+      let startTop = 0;
+
+      function startDrag(clientX, clientY, target) {
+        if (target && target.closest('button')) return;
+        const rect = box.getBoundingClientRect();
+        dragging = true;
+        startX = clientX;
+        startY = clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+        box.style.right = 'auto';
+        box.style.bottom = 'auto';
+        box.style.left = `${startLeft}px`;
+        box.style.top = `${startTop}px`;
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!dragging) return;
+        const rect = box.getBoundingClientRect();
+        const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+        const nextLeft = Math.max(8, Math.min(maxLeft, startLeft + (clientX - startX)));
+        const nextTop = Math.max(8, Math.min(maxTop, startTop + (clientY - startY)));
+        box.style.left = `${nextLeft}px`;
+        box.style.top = `${nextTop}px`;
+      }
+
+      function endDrag() {
+        dragging = false;
+      }
+
+      header.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        startDrag(e.clientX, e.clientY, e.target);
+      });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      header.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (t) startDrag(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        const t = e.touches[0];
+        if (t) moveDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadSessionProfile() {
+      try {
+        const remembered = loadJSON(STORAGE_KEYS.rememberedLogin, null);
+        if (remembered && remembered.name && remembered.matric) {
+          return { profile: remembered, remembered: true };
+        }
+        const sessionRaw = sessionStorage.getItem(STORAGE_KEYS.sessionActive);
+        if (sessionRaw) {
+          const parsed = JSON.parse(sessionRaw);
+          if (parsed && parsed.name && parsed.matric) {
+            return { profile: parsed, remembered: false };
+          }
+        }
+        const legacyProfile = loadJSON(STORAGE_KEYS.profile, null);
+        if (legacyProfile && legacyProfile.name && legacyProfile.matric) {
+          return { profile: legacyProfile, remembered: true };
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      return { profile: null, remembered: true };
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const initialAuth = loadSessionProfile();
+
+    // Application state
+    const state = {
+      profile: initialAuth.profile,
+      rememberMe: initialAuth.remembered,
+      courses: loadJSON(STORAGE_KEYS.courses, DEFAULT_COURSES),
+      schedule: loadJSON(STORAGE_KEYS.schedule, DEFAULT_SCHEDULE),
+      study: loadJSON(STORAGE_KEYS.study, DEFAULT_STUDY),
+      todos: loadJSON(STORAGE_KEYS.todos, DEFAULT_TODOS),
+      editingCourses: false,
+      editingSchedule: false,
+      chatHistory: [
+        {
+          role: 'assistant',
+          text: 'Hi! I’m your Easy Study AI Assistant. Once you add your courses, schedule, or study days, I can help you plan your week, prep for exams, or quiz you on any topic.'
+        }
+      ]
+    };
+
+    // DOM Elements
+    const signInModal = document.getElementById('signInModal');
+    const signInForm = document.getElementById('signInForm');
+    const signInSubtitle = document.getElementById('signInSubtitle');
+    const signInError = document.getElementById('signInError');
+    const signInCancelBtn = document.getElementById('signInCancelBtn');
+    const appContent = document.getElementById('appContent');
+    const floatingChatRoot = document.getElementById('floatingChatRoot');
+
+    const studentNameInput = document.getElementById('studentName');
+    const studentMatricInput = document.getElementById('studentMatric');
+    const studentYearInput = document.getElementById('studentYear');
+    const studentProgrammeInput = document.getElementById('studentProgramme');
+    const studentEmailInput = document.getElementById('studentEmail');
+    const rememberMeInput = document.getElementById('rememberMe');
+
+    const profileMenuBtn = document.getElementById('profileMenuBtn');
+    const profileDropdown = document.getElementById('profileDropdown');
+    const editProfileBtn = document.getElementById('editProfileBtn');
+    const idCardEditBtn = document.getElementById('idCardEditBtn');
+    const clearRememberedBtn = document.getElementById('clearRememberedBtn');
+    const signOutBtn = document.getElementById('signOutBtn');
+
+    const coursesGrid = document.getElementById('coursesGrid');
+    const coursesEditBtn = document.getElementById('coursesEditBtn');
+    const coursesAddBtn = document.getElementById('coursesAddBtn');
+    const coursesResetBtn = document.getElementById('coursesResetBtn');
+
+    const scheduleView = document.getElementById('scheduleView');
+    const scheduleEditBtn = document.getElementById('scheduleEditBtn');
+    const scheduleAddBtn = document.getElementById('scheduleAddBtn');
+    const scheduleResetBtn = document.getElementById('scheduleResetBtn');
+
+    const studyForm = document.getElementById('studyForm');
+    const studyName = document.getElementById('studyName');
+    const studyStart = document.getElementById('studyStart');
+    const studyEnd = document.getElementById('studyEnd');
+    const studyList = document.getElementById('studyList');
+
+    const todoForm = document.getElementById('todoForm');
+    const todoInput = document.getElementById('todoInput');
+    const todoList = document.getElementById('todoList');
+
+    const openAiInstantBtn = document.getElementById('openAiInstantBtn');
+    const floatingChatToggle = document.getElementById('floatingChatToggle');
+    const floatingChatBox = document.getElementById('floatingChatBox');
+    const closeFloatingChatBtn = document.getElementById('closeFloatingChatBtn');
+    const floatingAiMessages = document.getElementById('floatingAiMessages');
+    const floatingAiForm = document.getElementById('floatingAiForm');
+    const floatingAiInput = document.getElementById('floatingAiInput');
+    const floatingAiSendBtn = document.getElementById('floatingAiSendBtn');
+
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // =====================================================================
+    // PROFILE / SIGN-IN GATE
+    // =====================================================================
+    function getFirstName(fullName) {
+      return (fullName || 'Student').trim().split(/\s+/)[0] || 'Student';
+    }
+
+    function openSignInModal(editing = false) {
+      signInError.classList.add('hidden');
+      if (editing && state.profile) {
+        signInSubtitle.textContent = 'Update your student details below.';
+        studentNameInput.value = state.profile.name || '';
+        studentMatricInput.value = state.profile.matric || '';
+        studentYearInput.value = state.profile.year || '';
+        studentProgrammeInput.value = state.profile.programme || '';
+        studentEmailInput.value = state.profile.email || '';
+        rememberMeInput.checked = Boolean(state.rememberMe);
+        signInCancelBtn.classList.remove('hidden');
+      } else {
+        const saved = loadJSON(STORAGE_KEYS.rememberedLogin, null);
+        signInSubtitle.textContent = 'Enter your student details to unlock your personal dashboard.';
+        signInForm.reset();
+        studentYearInput.value = '';
+        rememberMeInput.checked = true;
+        if (saved && saved.name) {
+          studentNameInput.value = saved.name || '';
+          studentMatricInput.value = saved.matric || '';
+          studentYearInput.value = saved.year || '';
+          studentProgrammeInput.value = saved.programme || '';
+          studentEmailInput.value = saved.email || '';
+        }
+        signInCancelBtn.classList.add('hidden');
+      }
+      signInModal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      appContent.classList.add('app-locked');
+      floatingChatRoot.classList.add('hidden');
+      floatingChatRoot.classList.remove('flex');
+    }
+
+    function closeSignInModal() {
+      signInModal.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        signInModal.classList.add('hidden');
+      }, 250);
+      appContent.classList.remove('app-locked');
+      floatingChatRoot.classList.remove('hidden');
+      floatingChatRoot.classList.add('flex');
+    }
+
+    function renderProfile() {
+      if (!state.profile) {
+        openSignInModal(false);
+        return;
+      }
+      const first = getFirstName(state.profile.name);
+      document.getElementById('navFirstName').textContent = first;
+      document.getElementById('heroFirstName').textContent = first;
+      document.getElementById('idCardName').textContent = state.profile.name;
+      document.getElementById('idCardMatric').textContent = state.profile.matric.toUpperCase();
+      document.getElementById('idCardYear').textContent = state.profile.year;
+      document.getElementById('idCardProgramme').textContent = state.profile.programme;
+      document.getElementById('idCardEmail').textContent = state.profile.email;
+      closeSignInModal();
+    }
+
+    signInForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = studentNameInput.value.trim();
+      const matric = studentMatricInput.value.trim().toUpperCase();
+      const year = studentYearInput.value;
+      const programme = studentProgrammeInput.value.trim();
+      const email = studentEmailInput.value.trim();
+
+      if (!name || !matric || !year || !programme || !email) {
+        signInError.textContent = 'Please fill in all fields before continuing.';
+        signInError.classList.remove('hidden');
+        return;
+      }
+
+      const profileData = { name, matric, year, programme, email };
+      const remember = Boolean(rememberMeInput.checked);
+      state.profile = profileData;
+      state.rememberMe = remember;
+
+      saveJSON(STORAGE_KEYS.profile, profileData);
+      if (remember) {
+        saveJSON(STORAGE_KEYS.rememberedLogin, profileData);
+        try { sessionStorage.removeItem(STORAGE_KEYS.sessionActive); } catch (err) {}
+      } else {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.rememberedLogin);
+          sessionStorage.setItem(STORAGE_KEYS.sessionActive, JSON.stringify(profileData));
+        } catch (err) {}
+      }
+      renderProfile();
+      setTimeout(() => initOnboarding(), 320);
+    });
+
+    signInCancelBtn.addEventListener('click', () => {
+      if (state.profile) closeSignInModal();
+    });
+
+    profileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileDropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      profileDropdown.classList.add('hidden');
+    });
+
+    editProfileBtn.addEventListener('click', () => {
+      profileDropdown.classList.add('hidden');
+      openSignInModal(true);
+    });
+
+    if (idCardEditBtn) {
+      idCardEditBtn.addEventListener('click', () => {
+        openSignInModal(true);
+      });
+    }
+
+    clearRememberedBtn.addEventListener('click', () => {
+      profileDropdown.classList.add('hidden');
+      state.rememberMe = false;
+      try {
+        localStorage.removeItem(STORAGE_KEYS.rememberedLogin);
+        localStorage.removeItem(STORAGE_KEYS.profile);
+      } catch (e) {}
+      if (state.profile) {
+        try { sessionStorage.setItem(STORAGE_KEYS.sessionActive, JSON.stringify(state.profile)); } catch (e) {}
+      }
+    });
+
+    signOutBtn.addEventListener('click', () => {
+      profileDropdown.classList.add('hidden');
+      state.profile = null;
+      try {
+        sessionStorage.removeItem(STORAGE_KEYS.sessionActive);
+        localStorage.removeItem(STORAGE_KEYS.rememberedLogin);
+        localStorage.removeItem(STORAGE_KEYS.profile);
+      } catch (e) {}
+      openSignInModal(false);
+    });
+
+    // =====================================================================
+    // WEEKLY SCHEDULE
+    // =====================================================================
+    function renderSchedule() {
+      scheduleEditBtn.textContent = state.editingSchedule ? 'Done' : 'Edit';
+      scheduleAddBtn.classList.toggle('hidden', !state.editingSchedule);
+      scheduleResetBtn.classList.toggle('hidden', !state.editingSchedule);
+
+      if (state.editingSchedule) {
+        if (!state.schedule.length) {
+          scheduleView.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-slate-400/50 bg-white/30 py-8 px-4 text-center">
+              <p class="text-sm text-slate-600 mb-2">No classes yet. Click "+ Add class" to add a row.</p>
+            </div>
+          `;
+        } else {
+          scheduleView.innerHTML = state.schedule.map((item, idx) => `
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 rounded-2xl bg-white/55 border border-white/85 p-2.5">
+              <select data-sched-field="day" data-idx="${idx}" class="glass-input rounded-xl px-2.5 py-2 text-xs font-semibold w-20">
+                ${DAY_ORDER.map(d => `<option value="${d}" ${item.day === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+              <input type="text" data-sched-field="time" data-idx="${idx}" value="${escapeHTML(item.time)}" placeholder="9:00" class="glass-input rounded-xl px-2.5 py-2 text-xs font-mono w-24" />
+              <input type="text" data-sched-field="title" data-idx="${idx}" value="${escapeHTML(item.title)}" placeholder="Class title" class="glass-input rounded-xl px-3 py-2 text-xs flex-1 min-w-[140px]" />
+              <button type="button" data-sched-delete="${idx}" class="parallax-btn glass-btn glass-btn-danger w-9 h-9 rounded-xl text-xs font-bold shrink-0" title="Delete class">✕</button>
+            </div>
+          `).join('');
+
+          scheduleView.querySelectorAll('[data-sched-field]').forEach((el) => {
+            el.addEventListener('input', (e) => {
+              const idx = Number(e.target.dataset.idx);
+              const field = e.target.dataset.schedField;
+              state.schedule[idx][field] = e.target.value;
+              saveJSON(STORAGE_KEYS.schedule, state.schedule);
+            });
+          });
+
+          scheduleView.querySelectorAll('[data-sched-delete]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.schedule.splice(Number(btn.dataset.schedDelete), 1);
+              saveJSON(STORAGE_KEYS.schedule, state.schedule);
+              renderSchedule();
+              bindParallaxButtons();
+            });
+          });
+        }
+      } else {
+        const sorted = [...state.schedule].sort((a, b) => {
+          const da = DAY_ORDER.indexOf(a.day);
+          const db = DAY_ORDER.indexOf(b.day);
+          if (da !== db) return (da === -1 ? 99 : da) - (db === -1 ? 99 : db);
+          return String(a.time || '').localeCompare(String(b.time || ''));
+        });
+
+        if (!sorted.length) {
+          scheduleView.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-slate-400/50 bg-white/30 py-10 px-4 text-center h-full flex flex-col items-center justify-center">
+              <p class="text-sm font-medium text-slate-600 mb-3">Your timetable is empty.</p>
+              <button id="scheduleQuickAddBtn" type="button" class="parallax-btn glass-btn px-4 py-2 rounded-xl text-xs font-semibold">
+                + Add class
+              </button>
+            </div>
+          `;
+          document.getElementById('scheduleQuickAddBtn').addEventListener('click', () => {
+            state.editingSchedule = true;
+            state.schedule.push({ day: 'Mon', time: '9:00', title: '' });
+            saveJSON(STORAGE_KEYS.schedule, state.schedule);
+            renderSchedule();
+            bindParallaxButtons();
+          });
+        } else {
+          scheduleView.innerHTML = sorted.map((item) => `
+            <div class="flex items-center gap-3 rounded-2xl bg-white/50 border border-white/85 px-4 py-3 shadow-sm hover:bg-white/65 transition">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-semibold w-12 text-center shrink-0">${escapeHTML(item.day)}</span>
+              <span class="font-mono text-xs font-semibold text-steel-700 w-16 shrink-0">${escapeHTML(item.time)}</span>
+              <span class="text-sm font-medium text-slate-900 truncate">${escapeHTML(item.title || 'Untitled Class')}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      updateStats();
+    }
+
+    scheduleEditBtn.addEventListener('click', () => {
+      state.editingSchedule = !state.editingSchedule;
+      renderSchedule();
+      bindParallaxButtons();
+    });
+
+    scheduleAddBtn.addEventListener('click', () => {
+      state.schedule.push({ day: 'Mon', time: '9:00', title: '' });
+      saveJSON(STORAGE_KEYS.schedule, state.schedule);
+      renderSchedule();
+      bindParallaxButtons();
+    });
+
+    scheduleResetBtn.addEventListener('click', () => {
+      state.schedule = [];
+      saveJSON(STORAGE_KEYS.schedule, state.schedule);
+      renderSchedule();
+      bindParallaxButtons();
+    });
+
+    // =====================================================================
+    // STUDY WEEKS & DAYS COUNTDOWNS
+    // =====================================================================
+    function getCountdownInfo(startStr, endStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const start = new Date(startStr + 'T00:00:00');
+      const end = endStr ? new Date(endStr + 'T00:00:00') : new Date(start);
+      const msDay = 86400000;
+
+      if (today < start) {
+        const diff = Math.round((start - today) / msDay);
+        if (diff === 1) return { label: 'Tomorrow', badge: 'bg-steel-600 text-white', progress: null };
+        return { label: `In ${diff} days`, badge: 'bg-white/80 text-slate-800 border border-slate-300', progress: null };
+      }
+
+      if (today > end) {
+        return { label: 'Done', badge: 'bg-slate-200 text-slate-600', progress: null };
+      }
+
+      const totalDays = Math.round((end - start) / msDay) + 1;
+      if (totalDays === 1) {
+        return { label: 'Today', badge: 'bg-slate-900 text-white', progress: null };
+      }
+      const currentDay = Math.round((today - start) / msDay) + 1;
+      const pct = Math.round((currentDay / totalDays) * 100);
+      return {
+        label: `Day ${currentDay} of ${totalDays}`,
+        badge: 'bg-steel-700 text-white',
+        progress: pct
+      };
+    }
+
+    function renderStudy() {
+      const sorted = [...state.study].sort((a, b) => a.start.localeCompare(b.start));
+      if (!sorted.length) {
+        studyList.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-400/50 bg-white/30 py-8 px-4 text-center">
+            <p class="text-sm text-slate-600">No study weeks or deadlines added yet.</p>
+          </div>
+        `;
+        updateStats();
+        return;
+      }
+
+      studyList.innerHTML = sorted.map((item) => {
+        const info = getCountdownInfo(item.start, item.end);
+        const dateLabel = item.end && item.end !== item.start ? `${item.start} → ${item.end}` : item.start;
+        return `
+          <div class="rounded-2xl bg-white/50 border border-white/85 p-4 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h4 class="font-semibold text-sm text-slate-900 truncate">${escapeHTML(item.name)}</h4>
+                <p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHTML(dateLabel)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${info.badge}">${info.label}</span>
+                <button type="button" data-study-delete="${escapeHTML(item.id)}" class="parallax-btn glass-btn glass-btn-danger w-8 h-8 rounded-lg text-xs font-bold" title="Delete">✕</button>
+              </div>
+            </div>
+            ${info.progress !== null ? `
+              <div class="progress-track w-full h-2 rounded-full overflow-hidden">
+                <div class="progress-fill h-full rounded-full" style="width: ${info.progress}%"></div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      studyList.querySelectorAll('[data-study-delete]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.study = state.study.filter(s => String(s.id) !== btn.dataset.studyDelete);
+          saveJSON(STORAGE_KEYS.study, state.study);
+          renderStudy();
+          bindParallaxButtons();
+        });
+      });
+
+      updateStats();
+    }
+
+    studyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = studyName.value.trim();
+      const start = studyStart.value;
+      const end = studyEnd.value;
+      if (!name || !start) return;
+      state.study.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name,
+        start,
+        end: end && end >= start ? end : ''
+      });
+      saveJSON(STORAGE_KEYS.study, state.study);
+      studyForm.reset();
+      renderStudy();
+      bindParallaxButtons();
+    });
+
+    // =====================================================================
+    // TO-DO LIST
+    // =====================================================================
+    function renderTodos() {
+      if (!state.todos.length) {
+        todoList.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-400/50 bg-white/30 py-8 px-4 text-center">
+            <p class="text-sm text-slate-600">No tasks yet. Add one above!</p>
+          </div>
+        `;
+        updateStats();
+        return;
+      }
+
+      todoList.innerHTML = state.todos.map((todo) => `
+        <div class="flex items-center gap-3 rounded-xl bg-white/50 border border-white/85 px-3 py-2.5 shadow-sm">
+          <input type="checkbox" data-todo-toggle="${escapeHTML(todo.id)}" ${todo.done ? 'checked' : ''} class="w-4 h-4 rounded accent-slate-800 cursor-pointer shrink-0" />
+          <span class="flex-1 text-sm ${todo.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'} break-words">${escapeHTML(todo.text)}</span>
+          <button type="button" data-todo-delete="${escapeHTML(todo.id)}" class="parallax-btn glass-btn glass-btn-danger w-7 h-7 rounded-lg text-[11px] font-bold shrink-0" title="Delete task">✕</button>
+        </div>
+      `).join('');
+
+      todoList.querySelectorAll('[data-todo-toggle]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const item = state.todos.find(t => String(t.id) === cb.dataset.todoToggle);
+          if (item) item.done = cb.checked;
+          saveJSON(STORAGE_KEYS.todos, state.todos);
+          renderTodos();
+          bindParallaxButtons();
+        });
+      });
+
+      todoList.querySelectorAll('[data-todo-delete]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.todos = state.todos.filter(t => String(t.id) !== btn.dataset.todoDelete);
+          saveJSON(STORAGE_KEYS.todos, state.todos);
+          renderTodos();
+          bindParallaxButtons();
+        });
+      });
+
+      updateStats();
+    }
+
+    todoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) return;
+      state.todos.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        text,
+        done: false
+      });
+      saveJSON(STORAGE_KEYS.todos, state.todos);
+      todoInput.value = '';
+      renderTodos();
+      bindParallaxButtons();
+    });
+
+    // =====================================================================
+    // AI STUDY ASSISTANT (GEMINI API)
+    // =====================================================================
+    function renderChatMessages() {
+      const html = state.chatHistory.map((m) => {
+        const isUser = m.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${
+              isUser
+                ? 'bg-slate-800 text-white rounded-br-sm shadow-sm'
+                : 'bg-white/80 text-slate-800 border border-white rounded-bl-sm shadow-sm'
+            }">${escapeHTML(m.text)}</div>
+          </div>
+        `;
+      }).join('');
+      floatingAiMessages.innerHTML = html;
+      floatingAiMessages.scrollTop = floatingAiMessages.scrollHeight;
+    }
+
+    function buildStudyContext() {
+      const name = state.profile ? state.profile.name : 'Student';
+      const programme = state.profile ? state.profile.programme : 'Not specified';
+      const coursesText = state.courses.length
+        ? state.courses.map(c => `- ${c.name || 'Untitled'} (${c.progress || 0}%): ${c.desc || ''}`).join('\n')
+        : 'None added yet.';
+      const scheduleText = state.schedule.length
+        ? state.schedule.map(s => `- ${s.day} ${s.time}: ${s.title}`).join('\n')
+        : 'None added yet.';
+      const studyText = state.study.length
+        ? state.study.map(d => `- ${d.name} (${d.start}${d.end ? ' to ' + d.end : ''})`).join('\n')
+        : 'None added yet.';
+      const todoText = state.todos.length
+        ? state.todos.map(t => `- [${t.done ? 'x' : ' '}] ${t.text}`).join('\n')
+        : 'None added yet.';
+
+      return `You are Easy Study AI, a concise, encouraging academic assistant built inside the Easy Study student dashboard.
+Student: ${name} (${programme})
+Current Courses:\n${coursesText}
+Weekly Schedule:\n${scheduleText}
+Study Weeks & Deadlines:\n${studyText}
+To-Do List:\n${todoText}
+
+If the dashboard is empty, politely help the user with their question and optionally suggest adding their courses or schedule to Easy Study for tailored plans.`;
+    }
+
+    async function sendAiPrompt(promptText, sourceBtn) {
+      const clean = promptText.trim();
+      if (!clean) return;
+
+      state.chatHistory.push({ role: 'user', text: clean });
+      renderChatMessages();
+
+      if (sourceBtn) sourceBtn.disabled = true;
+      floatingAiSendBtn.textContent = '...';
+
+      const payload = {
+        contents: [{ parts: [{ text: clean }] }],
+        systemInstruction: {
+          parts: [{ text: buildStudyContext() }]
+        }
+      };
+
+      let replyText = 'Sorry, I could not connect to the AI service right now. Please try again in a moment.';
+      const delays = [1000, 2000, 4000];
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(GEMINI_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            replyText = text;
+            break;
+          }
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          }
+        }
+      }
+
+      state.chatHistory.push({ role: 'assistant', text: replyText });
+      renderChatMessages();
+
+      if (sourceBtn) sourceBtn.disabled = false;
+      floatingAiSendBtn.textContent = 'Send';
+    }
+
+    if (openAiInstantBtn) {
+      openAiInstantBtn.addEventListener('click', () => {
+        floatingChatBox.classList.remove('hidden');
+        centerAiChatBox();
+        renderChatMessages();
+        setTimeout(() => floatingAiInput.focus(), 50);
+      });
+    }
+
+    floatingAiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = floatingAiInput.value.trim();
+      if (!text) return;
+      floatingAiInput.value = '';
+      sendAiPrompt(text, floatingAiSendBtn);
+    });
+
+    floatingChatToggle.addEventListener('click', (e) => {
+      if (floatingChatToggle.dataset.wasDragged === 'true') {
+        floatingChatToggle.dataset.wasDragged = 'false';
+        e.preventDefault();
+        return;
+      }
+      const willOpen = floatingChatBox.classList.contains('hidden');
+      floatingChatBox.classList.toggle('hidden');
+      if (willOpen) {
+        centerAiChatBox();
+        renderChatMessages();
+        setTimeout(() => floatingAiInput.focus(), 50);
+      }
+    });
+
+    closeFloatingChatBtn.addEventListener('click', () => {
+      floatingChatBox.classList.add('hidden');
+    });
+
+    // =====================================================================
+    // PARALLAX: BACKGROUND ORBS, HERO CARD, TOP NAVBAR & 3D TILT BUTTONS
+    // =====================================================================
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+    function initGlobalParallax() {
+      if (prefersReducedMotion) return;
+
+      const parallaxEls = document.querySelectorAll('[data-scroll-speed]');
+      const heroCard = document.getElementById('heroCard');
+      let scrollY = window.scrollY;
+      let mouseX = 0;
+      let mouseY = 0;
+      let ticking = false;
+
+      function updateParallax() {
+        parallaxEls.forEach((el) => {
+          const sSpeed = parseFloat(el.dataset.scrollSpeed || '0');
+          const mSpeed = parseFloat(el.dataset.mouseSpeed || '0');
+          const tx = mouseX * mSpeed;
+          const ty = scrollY * sSpeed + mouseY * mSpeed;
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        });
+        if (heroCard && scrollY < 900) {
+          heroCard.style.transform = `translate3d(0, ${(scrollY * 0.045).toFixed(1)}px, 0)`;
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY;
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      if (!isTouchDevice) {
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth) - 0.5;
+          mouseY = (e.clientY / window.innerHeight) - 0.5;
+          if (!ticking) {
+            requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    }
+
+    function initNavbarParallax() {
+      if (prefersReducedMotion || isTouchDevice) return;
+      const topNav = document.getElementById('topNav');
+      const depthItems = topNav.querySelectorAll('.nav-depth');
+
+      topNav.addEventListener('mousemove', (e) => {
+        const rect = topNav.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = x * 5.5;
+        const rotX = -y * 5.5;
+        topNav.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        depthItems.forEach((item) => {
+          item.style.transform = `translate3d(${(-x * 7).toFixed(1)}px, ${(-y * 4).toFixed(1)}px, 12px)`;
+        });
+      });
+
+      topNav.addEventListener('mouseleave', () => {
+        topNav.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        depthItems.forEach((item) => {
+          item.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+
+    function bindParallaxButtons() {
+      if (prefersReducedMotion || isTouchDevice) return;
+      document.querySelectorAll('.parallax-btn').forEach((btn) => {
+        if (btn.dataset.parallaxBound) return;
+        btn.dataset.parallaxBound = 'true';
+
+        if (!btn.querySelector('.btn-glare')) {
+          const glare = document.createElement('span');
+          glare.className = 'btn-glare';
+          btn.appendChild(glare);
+        }
+
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          const x = px / rect.width - 0.5;
+          const y = py / rect.height - 0.5;
+          btn.style.setProperty('--mx', `${px}px`);
+          btn.style.setProperty('--my', `${py}px`);
+          btn.style.transform = `perspective(500px) rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg) scale(1.03)`;
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    function initCardParallax() {
+      if (prefersReducedMotion || isTouchDevice) return;
+      document.querySelectorAll('main .glass-card:not(#heroCard)').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(1200px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translate3d(0, -2px, 0)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // =====================================================================
+    // STATS & COURSES (PLACEHOLDER-SAFE)
+    // =====================================================================
+    function updateStats() {
+      const sc = document.getElementById('statCourses');
+      const scl = document.getElementById('statClasses');
+      const sst = document.getElementById('statStudy');
+      const st = document.getElementById('statTodos');
+      if (sc) sc.textContent = state.courses.length;
+      if (scl) scl.textContent = state.schedule.length;
+      if (sst) sst.textContent = state.study.length;
+      if (st) st.textContent = state.todos.filter(t => !t.done).length;
+    }
+
+    function renderCourses() {
+      if (!coursesGrid) {
+        updateStats();
+        return;
+      }
+      updateStats();
+    }
+
+    // =====================================================================
+    // ONE-TIME POST-LOGIN GUIDED TOUR (ANCHORED TO EACH BUTTON)
+    // =====================================================================
+    const ONBOARDING_STEPS = [
+      {
+        target: '#scheduleEditBtn',
+        icon: '📅',
+        title: 'Edit Your Weekly Schedule',
+        desc: 'Click Edit here to add, update, or remove your weekly classes and times.'
+      },
+      {
+        target: '#studyForm',
+        icon: '⏳',
+        title: 'Add Study Weeks & Deadlines',
+        desc: 'Enter an exam week or project deadline here to see live countdowns.'
+      },
+      {
+        target: '#todoForm',
+        icon: '✅',
+        title: 'Quick To-Do List',
+        desc: 'Capture daily assignments here and check them off as you finish.'
+      },
+      {
+        target: '#openAiInstantBtn',
+        icon: '🤖',
+        title: 'Instant Easy Study AI',
+        desc: 'Click here to open the Gemini-powered AI assistant for study help.'
+      },
+      {
+        target: '#profileMenuBtn',
+        icon: '🪪',
+        title: 'Your Profile & Sign Out',
+        desc: 'Update your student details, forget saved login, or sign out here.'
+      }
+    ];
+
+    function initOnboarding() {
+      try {
+        if (localStorage.getItem(STORAGE_KEYS.onboardingDone) === 'true') return;
+      } catch (e) {}
+
+      const modal = document.getElementById('onboardingModal');
+      if (!modal) return;
+
+      const cardEl = document.getElementById('onboardingCard');
+      const arrowEl = document.getElementById('onboardingArrow');
+      const stepBadge = document.getElementById('onboardingStepBadge');
+      const iconEl = document.getElementById('onboardingIcon');
+      const titleEl = document.getElementById('onboardingTitle');
+      const descEl = document.getElementById('onboardingDesc');
+      const dotsEl = document.getElementById('onboardingDots');
+      const skipBtn = document.getElementById('onboardingSkipBtn');
+      const backBtn = document.getElementById('onboardingBackBtn');
+      const nextBtn = document.getElementById('onboardingNextBtn');
+
+      let currentStep = 0;
+      let activeHighlightEl = null;
+
+      // Subtle 3D parallax movement on the anchored guide card
+      if (cardEl && !prefersReducedMotion && !isTouchDevice && !cardEl.dataset.parallaxBound) {
+        cardEl.dataset.parallaxBound = 'true';
+        const onCardMouseMove = (e) => {
+          if (modal.classList.contains('hidden')) return;
+          const rect = cardEl.getBoundingClientRect();
+          const x = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          const y = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          const clampedX = Math.max(-1.2, Math.min(1.2, x));
+          const clampedY = Math.max(-1.2, Math.min(1.2, y));
+          cardEl.style.transform = `perspective(900px) rotateX(${(-clampedY * 4).toFixed(2)}deg) rotateY(${(clampedX * 4).toFixed(2)}deg) translate3d(${(clampedX * 4).toFixed(1)}px, ${(clampedY * 3).toFixed(1)}px, 0)`;
+        };
+        const onCardMouseLeave = () => {
+          cardEl.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+        };
+        cardEl.addEventListener('mousemove', onCardMouseMove);
+        cardEl.addEventListener('mouseleave', onCardMouseLeave);
+      }
+
+      // Position the floating guide card right beside/below/above the active target button
+      function positionCardNearTarget(targetEl) {
+        if (!cardEl || !targetEl) return;
+        const tRect = targetEl.getBoundingClientRect();
+        const cRect = cardEl.getBoundingClientRect();
+        const cw = cRect.width || 320;
+        const ch = cRect.height || 190;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const gap = 14;
+        const pad = 12;
+
+        const targetCenterX = tRect.left + tRect.width / 2;
+        let top;
+        let left;
+        let arrowPos = 'top';
+
+        // Prefer placing below the button if there's room, otherwise above
+        if (tRect.bottom + gap + ch + pad <= vh) {
+          top = tRect.bottom + gap;
+          arrowPos = 'top';
+        } else if (tRect.top - gap - ch - pad >= 0) {
+          top = tRect.top - gap - ch;
+          arrowPos = 'bottom';
+        } else {
+          top = Math.max(pad, Math.min(vh - ch - pad, tRect.top + tRect.height / 2 - ch / 2));
+          arrowPos = 'top';
+        }
+
+        // Horizontally align with the target center, clamped inside viewport
+        left = targetCenterX - cw / 2;
+        left = Math.max(pad, Math.min(vw - cw - pad, left));
+
+        cardEl.style.top = `${Math.round(top)}px`;
+        cardEl.style.left = `${Math.round(left)}px`;
+
+        // Aim arrow directly at the target button center
+        if (arrowEl) {
+          const arrowOffset = Math.max(20, Math.min(cw - 34, targetCenterX - left - 7));
+          arrowEl.style.left = `${Math.round(arrowOffset)}px`;
+          if (arrowPos === 'top') {
+            arrowEl.style.top = '-7px';
+            arrowEl.style.bottom = 'auto';
+            arrowEl.style.transform = 'rotate(45deg)';
+          } else {
+            arrowEl.style.top = 'auto';
+            arrowEl.style.bottom = '-7px';
+            arrowEl.style.transform = 'rotate(225deg)';
+          }
+        }
+      }
+
+      const handleReposition = () => {
+        if (!modal.classList.contains('hidden') && activeHighlightEl) {
+          positionCardNearTarget(activeHighlightEl);
+        }
+      };
+
+      function clearHighlight() {
+        if (activeHighlightEl) {
+          activeHighlightEl.classList.remove('tour-highlight');
+          activeHighlightEl = null;
+        }
+      }
+
+      function completeOnboarding() {
+        clearHighlight();
+        window.removeEventListener('resize', handleReposition);
+        window.removeEventListener('scroll', handleReposition);
+        try { localStorage.setItem(STORAGE_KEYS.onboardingDone, 'true'); } catch (e) {}
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => modal.classList.add('hidden'), 250);
+      }
+
+      function renderStep() {
+        clearHighlight();
+        const s = ONBOARDING_STEPS[currentStep];
+        stepBadge.textContent = `Step ${currentStep + 1} of ${ONBOARDING_STEPS.length}`;
+        iconEl.textContent = s.icon;
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        backBtn.classList.toggle('hidden', currentStep === 0);
+        nextBtn.textContent = currentStep === ONBOARDING_STEPS.length - 1 ? 'Done' : 'Next';
+
+        dotsEl.innerHTML = ONBOARDING_STEPS.map((_, i) => `
+          <span class="h-1.5 rounded-full transition-all duration-300 ${i === currentStep ? 'w-6 bg-slate-800 dark:bg-slate-200' : 'w-1.5 bg-slate-400/50'}"></span>
+        `).join('');
+
+        const targetEl = document.querySelector(s.target);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.classList.add('tour-highlight');
+          activeHighlightEl = targetEl;
+          // Position immediately and again after smooth scroll settles
+          positionCardNearTarget(targetEl);
+          setTimeout(() => positionCardNearTarget(targetEl), 220);
+          setTimeout(() => positionCardNearTarget(targetEl), 480);
+        }
+      }
+
+      window.addEventListener('resize', handleReposition);
+      window.addEventListener('scroll', handleReposition, { passive: true });
+
+      skipBtn.onclick = completeOnboarding;
+      backBtn.onclick = () => {
+        if (currentStep > 0) {
+          currentStep--;
+          renderStep();
+        }
+      };
+      nextBtn.onclick = () => {
+        if (currentStep < ONBOARDING_STEPS.length - 1) {
+          currentStep++;
+          renderStep();
+        } else {
+          completeOnboarding();
+        }
+      };
+
+      renderStep();
+      modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      bindParallaxButtons();
+    }
+
+    // =====================================================================
+    // INITIALIZE APP
+    // =====================================================================
+    renderCourses();
+    renderSchedule();
+    renderStudy();
+    renderTodos();
+    renderChatMessages();
+    renderProfile();
+    initGlobalParallax();
+    initCardParallax();
+    initNavbarParallax();
+    bindParallaxButtons();
+    initDraggableAiButton();
+    initDraggableAiChatBox();
+    if (state.profile) {
+      setTimeout(() => initOnboarding(), 320);
+    }
+  </script>
+</body>
+</html>
